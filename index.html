@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Servidor RP FiveM</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f1f1f1;
+      line-height: 1.6;
+    }
+    header {
+      background: url("https://i.imgur.com/E1j4T6v.jpeg") no-repeat center center/cover;
+      height: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      text-shadow: 2px 2px 10px black;
+    }
+    header h1 {
+      font-size: 50px;
+      color: #00ff88;
+    }
+    nav {
+      background: #1c1c1c;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #00ff88; }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    section {
+      margin-bottom: 60px;
+    }
+    .card {
+      background: #1f1f1f;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      margin-top: 20px;
+    }
+    h2 { color: #00ff88; margin-bottom: 15px; }
+    ul { list-style: none; padding: 0; }
+    ul li { padding: 8px 0; border-bottom: 1px solid #333; }
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #00ff88;
+      color: black;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #00cc66; }
+    .staff {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .staff-card {
+      background: #262626;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .staff-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+    footer {
+      background: #0a0a0a;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <!-- BANNER -->
+  <header>
+    <h1>🌎 Servidor RP FiveM</h1>
+  </header>
+
+  <!-- MENU -->
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#regras">Regras</a>
+    <a href="#staff">Staff</a>
+    <a href="#como-jogar">Como Jogar</a>
+    <a href="#status">Status</a>
+    <a href="#discord">Discord</a>
+  </nav>
+
+  <div class="container">
+    <!-- SOBRE -->
+    <section id="sobre">
+      <h2>📌 Sobre o Servidor</h2>
+      <div class="card">
+        <p>Nosso servidor oferece uma experiência RP única, com sistemas exclusivos, economia realista e uma comunidade ativa. Venha fazer parte e criar sua história!</p>
+      </div>
+    </section>
+
+    <!-- REGRAS -->
+    <section id="regras">
+      <h2>⚖️ Regras</h2>
+      <div class="card">
+        <ul>
+          <li>Respeite todos os jogadores.</li>
+          <li>Proibido o uso de hacks, exploits ou bugs.</li>
+          <li>Evite comportamento tóxico ou anti-RP.</li>
+          <li>Siga as orientações da equipe Staff.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STAFF -->
+    <section id="staff">
+      <h2>👮 Equipe Staff</h2>
+      <div class="staff">
+        <div class="staff-card">
+          <img src="https://i.imgur.com/0y0y0y0.png" alt="Admin">
+          <h3>Admin Geral</h3>
+          <p>Henzo</p>
+        </div>
+        <div class="staff-card">
+          <img src="https://i.imgur.com/0y0y0y0.png" alt="Moderador">
+          <h3>Moderador</h3>
+          <p>Henzo</p>
+        </div>
+        <div class="staff-card">
+          <img src="https://i.imgur.com/0y0y0y0.png" alt="Suporte">
+          <h3>Suporte</h3>
+          <p>Henzo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO JOGAR -->
+    <section id="como-jogar">
+      <h2>🎮 Como Jogar</h2>
+      <div class="card">
+        <p>Para entrar, basta ter o FiveM instalado e clicar no botão abaixo:</p>
+        <p><strong>IP do Servidor:</strong> <span id="ip">123.456.789.10:30120</span></p>
+        <a class="btn" href="fivem://connect/123.456.789.10:30120">Conectar-se</a>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section id="status">
+      <h2>📡 Status do Servidor</h2>
+      <div class="card">
+        <p><strong>Status:</strong> <span id="statusText">⏳ Carregando...</span></p>
+        <p><strong>Players Online:</strong> <span id="players">⏳</span></p>
+      </div>
+    </section>
+
+    <!-- DISCORD -->
+    <section id="discord">
+      <h2>📢 Nossa Comunidade</h2>
+      <div class="card">
+        <p>Entre no nosso Discord para tirar dúvidas, acompanhar eventos e fazer parte da comunidade.</p>
+        <a class="btn" href="https://discord.gg/seulink" target="_blank">Entrar no Discord</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>Servidor RP FiveM © 2025 - Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- SCRIPT STATUS -->
+  <script>
+    const serverIP = "123.456.789.10:30120"; // 🔹 troque pelo IP do seu servidor
+    const infoURL = `http://${serverIP}/info.json`;
+    const playersURL = `http://${serverIP}/players.json`;
+
+    async function updateStatus() {
+      try {
+        let infoResponse = await fetch(infoURL);
+        let playersResponse = await fetch(playersURL);
+
+        if (infoResponse.ok && playersResponse.ok) {
+          let info = await infoResponse.json();
+          let players = await playersResponse.json();
+
+          document.getElementById("statusText").innerHTML = "<span style='color:#00ff88;'>🟢 Online</span>";
+          document.getElementById("players").textContent = players.length + " / " + info.vars.sv_maxClients;
+        } else {
+          throw new Error("Servidor offline");
+        }
+      } catch (error) {
+        document.getElementById("statusText").innerHTML = "<span style='color:red;'>🔴 Offline</span>";
+        document.getElementById("players").textContent = "0 / ?";
+      }
+    }
+
+    updateStatus();
+    setInterval(updateStatus, 10000); // atualiza a cada 10s
+  </script>
+</body>
+</html>
